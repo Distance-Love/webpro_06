@@ -7,11 +7,14 @@
 <body>
   <h2>アークナイツの図鑑表</h2>
   <table>
-    <tr><th>ID</th><th>職業</th><th>オペレーター名</th></tr>
+    <tr><th>番号</th><th>ID</th><th>職業</th><th>オペレーター名</th></tr>
+      <% let number = 0 %>
       <% for( let row of data ) { %>
-        <tr><td><%= row.code %></td>
+        <tr><td><%= row.id %></td>
+        <td><%= row.code %></td>
         <td><%= row.job %></td>
-        <td><%= row.name %></td></tr>
+        <td><a href="/arknights/<%= number %>"><%= row.name %></a></td></tr>
+        <% number += 1 %>
       <% } %>
   </table>
 </body>
