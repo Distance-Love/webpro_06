@@ -2,12 +2,11 @@
   "name": "node-http-server",
   "version": "1.0.0",
   "description": "Node.js example server starter project",
-  "main": "src/index.js",
+  "main": "appex.js",
   "scripts": {
-    "start": "node app4.js"
+    "start": "node appex.js"
   },
   "dependencies": {
-    "aedes": "^2.1.0",
     "ejs": "^3.1.10",
     "express": "^4.21.2"
   },

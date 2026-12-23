@@ -1,3 +1,4 @@
+"use strict";
 const express = require("express");
 const app = express();
 
@@ -5,148 +6,222 @@ app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
 app.use(express.urlencoded({ extended: true }));
 
-let station = [
-  { id:1, code:"JE01", name:"東京駅"},
-  { id:2, code:"JE07", name:"舞浜駅"},
-  { id:3, code:"JE12", name:"新習志野駅"},
-  { id:4, code:"JE13", name:"幕張豊砂駅"},
-  { id:5, code:"JE14", name:"海浜幕張駅"},
-  { id:6, code:"JE05", name:"新浦安駅"},
+// 本来はDBMSを使用するが，今回は以下の変数（配列）にデータを保存する
+
+// システム1：アークナイツ国別情勢集
+let nation = [
+  { id:1, name:"ウルサス", feature:"北方にある大帝国．強い軍事力を持ち，感染者に対して厳しい政策をとっている．", situation:"チェルノボーグ事件の後も，国内ではさまざまな勢力の対立が続いている．" },
+  { id:2, name:"ヴィクトリア", feature:"西方にある大国．長い間国王の座が空いたままで，大公爵たちが力を持っている．", situation:"首都ロンディニウムをめぐって，サルカズの軍勢とヴィクトリアの各勢力が争っている．" },
+  { id:3, name:"炎国", feature:"東方にある大国．龍門は炎国と深いつながりを持つ都市である．", situation:"龍門をはじめとする各地の都市を通じて，周辺の国々にも影響を与えている．" },
 ];
 
-let station2 = [
-  { id:1, code:"JE01", name:"東京駅", change:"総武本線，中央線，etc", passengers:403831, distance:0 },
-  { id:2, code:"JE02", name:"八丁堀駅", change:"日比谷線", passengers:31071, distance:1.2 },
-  { id:3, code:"JE05", name:"新木場駅", change:"有楽町線，りんかい線", passengers:67206, distance:7.4 },
-  { id:4, code:"JE07", name:"舞浜駅", change:"舞浜リゾートライン", passengers:76156,distance:12.7 },
-  { id:5, code:"JE12", name:"新習志野駅", change:"", passengers:11655, distance:28.3 },
-  { id:6, code:"JE17", name:"千葉みなと駅", change:"千葉都市モノレール", passengers:16602, distance:39.0 },
-  { id:7, code:"JE18", name:"蘇我駅", change:"内房線，外房線", passengers:31328, distance:43.0 },
+// システム2：インターステラー意味不明単語集
+let interstellar = [
+  { id:1, word:"ワームホール", category:"物理用語", meaning:"離れた2つの場所をつなぐ，時空のトンネルのようなもの．", scene:"土星の近くに現れ，別の銀河へ移動するために使われる．" },
+  { id:2, word:"ガルガンチュア", category:"作中の天体", meaning:"ワームホールの先にある，巨大な回転するブラックホール．", scene:"ミラーの惑星などが，このブラックホールの周りを回っている．" },
+  { id:3, word:"重力による時間の遅れ", category:"物理用語", meaning:"重力が強い場所ほど，時間の進み方が遅くなる現象．", scene:"ミラーの惑星での1時間が，地球の7年に相当する．" },
+  { id:4, word:"ラザロ計画", category:"作中の計画", meaning:"人類が移住できる惑星を探すため，ワームホールの先へ12人の科学者を送り込んだ計画．", scene:"クーパーたちは，この計画で送られた科学者たちの惑星を調べに行く．" },
+  { id:5, word:"テサラクト", category:"作中の空間", meaning:"ブラックホールの中に作られた，時間を空間のように見ることができる立体的な空間．", scene:"クーパーが本棚の裏側から，娘のマーフに信号を送る．" },
 ];
 
-let arknights = [
-  { id:1,code:"R001", job:"術戦士", name:"アーミヤ"},
-  { id:2,code:"R002", job:"医師", name:"ケルシー"},
-  { id:3,code:"R00A", job:"戦術家", name:"クロージャ"},
-  { id:4,code:"RE03", job:"術師", name:"logos"},
-  { id:5,code:"R003", job:"連鎖癒師", name:"Mon3tr"},
+// システム3：アークナイツコミケ109おすすめ作家集
+let comiket = [
+  { id:1, author:"サンプル作家A", circle:"サンプルサークルA", space:"1日目 東A-01a", item:"ロドスの日常を描いた漫画（新刊）", comment:"オペレーターたちの日常をほのぼのと描いている．" },
+  { id:2, author:"サンプル作家B", circle:"サンプルサークルB", space:"2日目 東B-12b", item:"ケルシーとアーミヤのイラスト集", comment:"色使いがきれいで，見ていて飽きない．" },
 ];
 
+// 新しいidを決める（配列の最後のデータのid + 1．データが0件なら1）
+function nextId( array ) {
+  if( array.length == 0 ) return 1;
+  return array[ array.length - 1 ].id + 1;
+}
+
+// パスパラメータが配列の添字として正しければその数値を，正しくなければ-1を返す
+function toIndex( array, param ) {
+  const number = Number( param );
+  if( Number.isInteger( number ) && number >= 0 && number < array.length ) return number;
+  return -1;
+}
+
+// トップページ
 app.get("/", (req, res) => {
-  // 本来ならここにDBとのやり取りが入る
-  res.render('db2', { data: station });
+  res.redirect('/public/index.html');
 });
 
-app.get("/keiyo", (req, res) => {
-  // 本来ならここにDBとのやり取りが入る
-  res.render('db2', { data: station });
+// ===== システム1：アークナイツ国別情勢集 =====
+
+// 一覧表示
+app.get("/nation", (req, res) => {
+  res.render('nation', { data: nation });
 });
 
-app.get("/arknights", (req, res) => {
-  // 本来ならここにDBとのやり取りが入る
-  res.render('arknightsdb', { data: arknights });
+// 追加画面（/nation/:number より前に書く）
+app.get("/nation/create", (req, res) => {
+  res.redirect('/public/nation_new.html');
 });
 
-//create
-app.get("/arknights_add", (req, res) => {
-  let code = req.query.code;
-  let job = req.query.job;
-  let name = req.query.name;
-  let newdata = { code: code, job: job, name: name };
-  arknights.push( newdata );
-  res.redirect('/public/arknights_add.html');
-
+// 詳細表示
+app.get("/nation/:number", (req, res) => {
+  const number = toIndex( nation, req.params.number );
+  if( number < 0 ) return res.status(404).send('データが見つかりません');
+  res.render('nation_detail', { number: number, data: nation[number] });
 });
 
-// Read
-app.get("/arknights/:number", (req, res) => {
-  // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
-  const detail = arknights[ number ];
-  res.render('arknights_detail', {id: number, data: detail} );
+// 登録処理
+app.post("/nation", (req, res) => {
+  nation.push({
+    id: nextId( nation ),
+    name: req.body.name,
+    feature: req.body.feature,
+    situation: req.body.situation
+  });
+  res.redirect('/nation');
 });
 
-
-app.get("/keiyo_add", (req, res) => {
-  let id = req.query.id;
-  let code = req.query.code;
-  let name = req.query.name;
-  let newdata = { id: id, code: code, name: name };
-  station.push( newdata );
-  res.redirect('/public/keiyo_add.html');
-
+// 編集画面
+app.get("/nation/edit/:number", (req, res) => {
+  const number = toIndex( nation, req.params.number );
+  if( number < 0 ) return res.status(404).send('データが見つかりません');
+  res.render('nation_edit', { number: number, data: nation[number] });
 });
 
-app.get("/keiyo2", (req, res) => {
-  // 本来ならここにDBとのやり取りが入る
-  res.render('keiyo2', {data: station2} );
+// 更新処理
+app.post("/nation/update/:number", (req, res) => {
+  const number = toIndex( nation, req.params.number );
+  if( number < 0 ) return res.status(404).send('データが見つかりません');
+  nation[number].name = req.body.name;
+  nation[number].feature = req.body.feature;
+  nation[number].situation = req.body.situation;
+  res.redirect('/nation');
 });
 
-// Create
-app.get("/keiyo2/create", (req, res) => {
-  res.redirect('/public/keiyo2_new.html');
+// 削除処理
+app.get("/nation/delete/:number", (req, res) => {
+  const number = toIndex( nation, req.params.number );
+  if( number < 0 ) return res.status(404).send('データが見つかりません');
+  nation.splice( number, 1 );
+  res.redirect('/nation');
 });
 
-// Read
-app.get("/keiyo2/:number", (req, res) => {
-  // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
-  const detail = station2[ number ];
-  res.render('keiyo2_detail', {id: number, data: detail} );
+// ===== システム2：インターステラー意味不明単語集 =====
+
+// 一覧表示
+app.get("/interstellar", (req, res) => {
+  res.render('interstellar', { data: interstellar });
 });
 
-// Delete
-app.get("/keiyo2/delete/:number", (req, res) => {
-  // 本来は削除の確認ページを表示する
-  // 本来は削除する番号が存在するか厳重にチェックする
-  // 本来ならここにDBとのやり取りが入る
-  
-  station2.splice( req.params.number, 1 );
-  
-  res.redirect('/keiyo2' );
+// 追加画面（/interstellar/:number より前に書く）
+app.get("/interstellar/create", (req, res) => {
+  res.redirect('/public/interstellar_new.html');
 });
 
-// Create
-app.post("/keiyo2", (req, res) => {
-  // 本来ならここにDBとのやり取りが入る
-  const id = station2.length + 1;
-  const code = req.body.code;
-  const name = req.body.name;
-  const change = req.body.change;
-  const passengers = req.body.passengers;
-  const distance = req.body.distance;
-  station2.push( { id: id, code: code, name: name, change: change, passengers: passengers, distance: distance } );
-  console.log( station2 );
-  res.render('keiyo2', {data: station2} );
+// 詳細表示
+app.get("/interstellar/:number", (req, res) => {
+  const number = toIndex( interstellar, req.params.number );
+  if( number < 0 ) return res.status(404).send('データが見つかりません');
+  res.render('interstellar_detail', { number: number, data: interstellar[number] });
 });
 
-// Edit
-app.get("/keiyo2/edit/:number", (req, res) => {
-  // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
-  const detail = station2[ number ];
-  res.render('keiyo2_edit', {id: number, data: detail} );
+// 登録処理
+app.post("/interstellar", (req, res) => {
+  interstellar.push({
+    id: nextId( interstellar ),
+    word: req.body.word,
+    category: req.body.category,
+    meaning: req.body.meaning,
+    scene: req.body.scene
+  });
+  res.redirect('/interstellar');
 });
 
-// Update
-app.post("/keiyo2/update/:number", (req, res) => {
-  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
-  // 本来ならここにDBとのやり取りが入る
-  station2[req.params.number].code = req.body.code;
-  station2[req.params.number].name = req.body.name;
-  station2[req.params.number].change = req.body.change;
-  station2[req.params.number].passengers = req.body.passengers;
-  station2[req.params.number].distance = req.body.distance;
-  console.log( station2 );
-  res.redirect('/keiyo2' );
+// 編集画面
+app.get("/interstellar/edit/:number", (req, res) => {
+  const number = toIndex( interstellar, req.params.number );
+  if( number < 0 ) return res.status(404).send('データが見つかりません');
+  res.render('interstellar_edit', { number: number, data: interstellar[number] });
 });
 
-app.get("/keiyo2/:number", (req, res) => {
-  // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
-  const detail = station2[ number ];
-  res.render('keiyo2_detail', {data: detail} );
+// 更新処理
+app.post("/interstellar/update/:number", (req, res) => {
+  const number = toIndex( interstellar, req.params.number );
+  if( number < 0 ) return res.status(404).send('データが見つかりません');
+  interstellar[number].word = req.body.word;
+  interstellar[number].category = req.body.category;
+  interstellar[number].meaning = req.body.meaning;
+  interstellar[number].scene = req.body.scene;
+  res.redirect('/interstellar');
 });
 
+// 削除処理
+app.get("/interstellar/delete/:number", (req, res) => {
+  const number = toIndex( interstellar, req.params.number );
+  if( number < 0 ) return res.status(404).send('データが見つかりません');
+  interstellar.splice( number, 1 );
+  res.redirect('/interstellar');
+});
+
+// ===== システム3：アークナイツコミケ109おすすめ作家集 =====
+
+// 一覧表示
+app.get("/comiket", (req, res) => {
+  res.render('comiket', { data: comiket });
+});
+
+// 追加画面（/comiket/:number より前に書く）
+app.get("/comiket/create", (req, res) => {
+  res.redirect('/public/comiket_new.html');
+});
+
+// 詳細表示
+app.get("/comiket/:number", (req, res) => {
+  const number = toIndex( comiket, req.params.number );
+  if( number < 0 ) return res.status(404).send('データが見つかりません');
+  res.render('comiket_detail', { number: number, data: comiket[number] });
+});
+
+// 登録処理
+app.post("/comiket", (req, res) => {
+  comiket.push({
+    id: nextId( comiket ),
+    author: req.body.author,
+    circle: req.body.circle,
+    space: req.body.space,
+    item: req.body.item,
+    comment: req.body.comment
+  });
+  res.redirect('/comiket');
+});
+
+// 編集画面
+app.get("/comiket/edit/:number", (req, res) => {
+  const number = toIndex( comiket, req.params.number );
+  if( number < 0 ) return res.status(404).send('データが見つかりません');
+  res.render('comiket_edit', { number: number, data: comiket[number] });
+});
+
+// 更新処理
+app.post("/comiket/update/:number", (req, res) => {
+  const number = toIndex( comiket, req.params.number );
+  if( number < 0 ) return res.status(404).send('データが見つかりません');
+  comiket[number].author = req.body.author;
+  comiket[number].circle = req.body.circle;
+  comiket[number].space = req.body.space;
+  comiket[number].item = req.body.item;
+  comiket[number].comment = req.body.comment;
+  res.redirect('/comiket');
+});
+
+// 削除処理
+app.get("/comiket/delete/:number", (req, res) => {
+  const number = toIndex( comiket, req.params.number );
+  if( number < 0 ) return res.status(404).send('データが見つかりません');
+  comiket.splice( number, 1 );
+  res.redirect('/comiket');
+});
+
+// どのリソースにも当てはまらない場合
+app.use( (req, res) => {
+  res.status(404).send('ページが見つかりません');
+});
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
