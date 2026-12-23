@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <h1><%= data.name %>の詳細</h1>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>国名</td><td><%= data.name %></td></tr>
+    <tr><td>特徴</td><td class="text"><%= data.feature %></td></tr>
+    <tr><td>情勢</td><td class="text"><%= data.situation %></td></tr>
+  </table>
+  <form action="/nation/edit/<%= number %>" method="get">
+    <button type="submit">編集</button>
+  </form>
+  <p><a href="/nation">一覧に戻る</a></p>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>単語の追加</title>
+    <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+    <h1>単語の追加</h1>
+    <form action="/interstellar" method="post">
+        <table>
+            <tr><th>項目</th><th>データ</th></tr>
+            <tr><td><label for="word">単語（必須）</label></td><td><input type="text" id="word" name="word" required></td></tr>
+            <tr><td><label for="category">分類</label></td><td><input type="text" id="category" name="category" placeholder="例：物理用語"></td></tr>
+            <tr><td><label for="meaning">意味（必須）</label></td><td><textarea id="meaning" name="meaning" rows="4" required></textarea></td></tr>
+            <tr><td><label for="scene">登場する場面</label></td><td><textarea id="scene" name="scene" rows="4"></textarea></td></tr>
+        </table>
+        <button type="submit">登録</button>
+    </form>
+    <p><a href="/interstellar">一覧に戻る</a></p>
+</body>
+</html>

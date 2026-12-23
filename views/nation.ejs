@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>アークナイツ国別情勢集</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <h1>アークナイツ国別情勢集</h1>
+  <% if( data.length == 0 ) { %>
+    <p>データがありません．</p>
+  <% } else { %>
+  <table>
+    <tr><th>ID</th><th>国名</th></tr>
+    <% let number = 0 %>
+    <% for( let row of data ) { %>
+      <tr><td><%= row.id %></td>
+      <td><a href="/nation/<%= number %>"><%= row.name %></a></td></tr>
+      <% number += 1 %>
+    <% } %>
+  </table>
+  <% } %>
+  <form action="/nation/create" method="get">
+    <button type="submit">追加</button>
+  </form>
+  <p><a href="/">トップページに戻る</a></p>
+</body>
+</html>

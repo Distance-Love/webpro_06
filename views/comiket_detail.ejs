@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.author %></title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <h1><%= data.author %>の詳細</h1>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>作家名</td><td><%= data.author %></td></tr>
+    <tr><td>サークル名</td><td><%= data.circle %></td></tr>
+    <tr><td>配置</td><td><%= data.space %></td></tr>
+    <tr><td>頒布物</td><td class="text"><%= data.item %></td></tr>
+    <tr><td>おすすめの理由</td><td class="text"><%= data.comment %></td></tr>
+  </table>
+  <form action="/comiket/edit/<%= number %>" method="get">
+    <button type="submit">編集</button>
+  </form>
+  <p><a href="/comiket">一覧に戻る</a></p>
+</body>
+</html>

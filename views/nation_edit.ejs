@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <h1><%= data.name %>の編集</h1>
+  <form action="/nation/update/<%= number %>" method="post">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td><label for="name">国名（必須）</label></td><td><input type="text" id="name" name="name" value="<%= data.name %>" required></td></tr>
+      <tr><td><label for="feature">特徴</label></td><td><textarea id="feature" name="feature" rows="4"><%= data.feature %></textarea></td></tr>
+      <tr><td><label for="situation">情勢</label></td><td><textarea id="situation" name="situation" rows="4"><%= data.situation %></textarea></td></tr>
+    </table>
+    <button type="submit">更新</button>
+  </form>
+  <form action="/nation/delete/<%= number %>" method="get">
+    <button type="submit">削除</button>
+  </form>
+  <p><a href="/nation/<%= number %>">詳細に戻る</a>　<a href="/nation">一覧に戻る</a></p>
+</body>
+</html>

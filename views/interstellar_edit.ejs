@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.word %>の編集</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <h1><%= data.word %>の編集</h1>
+  <form action="/interstellar/update/<%= number %>" method="post">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td><label for="word">単語（必須）</label></td><td><input type="text" id="word" name="word" value="<%= data.word %>" required></td></tr>
+      <tr><td><label for="category">分類</label></td><td><input type="text" id="category" name="category" value="<%= data.category %>"></td></tr>
+      <tr><td><label for="meaning">意味（必須）</label></td><td><textarea id="meaning" name="meaning" rows="4" required><%= data.meaning %></textarea></td></tr>
+      <tr><td><label for="scene">登場する場面</label></td><td><textarea id="scene" name="scene" rows="4"><%= data.scene %></textarea></td></tr>
+    </table>
+    <button type="submit">更新</button>
+  </form>
+  <form action="/interstellar/delete/<%= number %>" method="get">
+    <button type="submit">削除</button>
+  </form>
+  <p><a href="/interstellar/<%= number %>">詳細に戻る</a>　<a href="/interstellar">一覧に戻る</a></p>
+</body>
+</html>

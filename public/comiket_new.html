@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>作家の追加</title>
+    <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+    <h1>作家の追加</h1>
+    <form action="/comiket" method="post">
+        <table>
+            <tr><th>項目</th><th>データ</th></tr>
+            <tr><td><label for="author">作家名（必須）</label></td><td><input type="text" id="author" name="author" required></td></tr>
+            <tr><td><label for="circle">サークル名</label></td><td><input type="text" id="circle" name="circle"></td></tr>
+            <tr><td><label for="space">配置（必須）</label></td><td><input type="text" id="space" name="space" placeholder="例：1日目 東A-01a" required></td></tr>
+            <tr><td><label for="item">頒布物</label></td><td><textarea id="item" name="item" rows="2"></textarea></td></tr>
+            <tr><td><label for="comment">おすすめの理由</label></td><td><textarea id="comment" name="comment" rows="4"></textarea></td></tr>
+        </table>
+        <button type="submit">登録</button>
+    </form>
+    <p><a href="/comiket">一覧に戻る</a></p>
+</body>
+</html>

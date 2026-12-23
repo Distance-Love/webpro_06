@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.author %>の編集</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <h1><%= data.author %>の編集</h1>
+  <form action="/comiket/update/<%= number %>" method="post">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td><label for="author">作家名（必須）</label></td><td><input type="text" id="author" name="author" value="<%= data.author %>" required></td></tr>
+      <tr><td><label for="circle">サークル名</label></td><td><input type="text" id="circle" name="circle" value="<%= data.circle %>"></td></tr>
+      <tr><td><label for="space">配置（必須）</label></td><td><input type="text" id="space" name="space" value="<%= data.space %>" required></td></tr>
+      <tr><td><label for="item">頒布物</label></td><td><textarea id="item" name="item" rows="2"><%= data.item %></textarea></td></tr>
+      <tr><td><label for="comment">おすすめの理由</label></td><td><textarea id="comment" name="comment" rows="4"><%= data.comment %></textarea></td></tr>
+    </table>
+    <button type="submit">更新</button>
+  </form>
+  <form action="/comiket/delete/<%= number %>" method="get">
+    <button type="submit">削除</button>
+  </form>
+  <p><a href="/comiket/<%= number %>">詳細に戻る</a>　<a href="/comiket">一覧に戻る</a></p>
+</body>
+</html>
